@@ -1,37 +1,19 @@
-// 팝업 열 때 background에서 현재 상태 받아오기
-chrome.runtime.sendMessage({type: "getDarkMode"}, (response) => {
-    document.getElementById('toggle').checked = response.enabled;
-  });
-  
-  // 토글 변경 시 background에 상태 전달
-  document.getElementById('toggle').addEventListener('change', function() {
-    chrome.runtime.sendMessage({type: "setDarkMode", enabled: this.checked});
-  });
-  
-  const toggle = document.getElementById('toggle');
-
-toggle.addEventListener('change', function() {
-  if (this.checked) {
-    document.body.classList.add('dark-mode');
-  } else {
-    document.body.classList.remove('dark-mode');
-  }
+// 팝업 열 때 저장된 다크모드 상태 불러오기
+chrome.storage.local.get(['darkMode'], (result) => {
+  const enabled = result.darkMode || false;
+  document.getElementById('toggle').checked = enabled;
+  if (enabled) document.body.classList.add('dark-mode');
 });
 
-window.addEventListener('DOMContentLoaded', () => {
-    if (toggle.checked) {
-      document.body.classList.add('dark-mode');
-    } else {
-      document.body.classList.remove('dark-mode');
-    }
-  });
+// 토글 변경 시 저장
+document.getElementById('toggle').addEventListener('change', function() {
+  const enabled = this.checked;
+  document.body.classList.toggle('dark-mode', enabled);
+  chrome.storage.local.set({ darkMode: enabled });
+});
 
-
-
-
-
-  // p
-  const setKeyBtn = document.getElementById('setKeyBtn');
+// 키 바인딩 변경
+const setKeyBtn = document.getElementById('setKeyBtn');
 const info = document.getElementById('info');
 let waitingForKey = false;
 let currentKey = 'P';
@@ -55,13 +37,12 @@ setKeyBtn.addEventListener('click', () => {
 document.addEventListener('keydown', (e) => {
   if (!waitingForKey) return;
 
-  // 한 글자 키만 허용 (예: A, B, 1 등)
   if (e.code.startsWith('Key')) {
-    currentKey = e.code.replace('Key', '').toUpperCase(); // 예: 'KeyA' → 'A'
+    currentKey = e.code.replace('Key', '').toUpperCase();
   } else if (e.code.startsWith('Digit')) {
-    currentKey = e.code.replace('Digit', ''); // 예: 'Digit1' → '1'
+    currentKey = e.code.replace('Digit', '');
   } else {
-    currentKey = e.code; // 기타: Space, Enter 등
+    currentKey = e.code;
   }
 
   chrome.storage.local.set({ customKey: currentKey }, () => {

@@ -1,32 +1,16 @@
 {
-    "name": "Hello Extensions of the world!",
-    "description": "Base Level Extension",
-    "version": "1.0",
-    "manifest_version": 3,
-    "permissions": ["storage"],
-    "action": {
-      "default_popup": "hello.html",
-      "default_icon": "icon.png"
-    },
-  "web_accessible_resources": [
-    {
-      "resources": [
-        "libs/worker.min.js",
-        "libs/tesseract-core.wasm.js",
-        "libs/tesseract-core-simd.wasm.js",
-        "libs/tesseract-core-lstm.wasm.js",
-        "libs/tesseract-core-simd-lstm.wasm.js",
-        "libs/kor.traineddata.gz"
-      ],
-      "matches": ["<all_urls>"]
-    }
-  ],
-  "background": {
-        "service_worker": "background.js"
-    },
+  "name": "Pocketdex",
+  "description": "Pocketdex for Pokerogue",
+  "version": "1.0",
+  "manifest_version": 3,
+  "permissions": ["storage"],
+  "action": {
+    "default_popup": "hello.html",
+    "default_icon": "icon.png"
+  },
   "content_scripts": [
     {
-      "matches": ["<all_urls>"],
+      "matches": ["https://pokerogue.net/*", "https://www.pokerogue.net/*"],
       "js": ["content.js"]
     }
   ]
